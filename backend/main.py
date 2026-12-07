@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.routers import movie_router
+from backend.routers import movie_router, booking_router
 
 app = FastAPI(title="Cinema Booking API")
 
@@ -13,6 +13,7 @@ app.add_middleware(
 )
 
 app.include_router(movie_router.router)
+app.include_router(booking_router.router)
 
 @app.get("/")
 def health_check():
